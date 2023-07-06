@@ -8,12 +8,11 @@ This is a library with a collection of onchain and offchain gas price oracle URL
 
 Current offchain list:
 
-- https://ethgasstation.info/json/ethgasAPI.json
 - https://etherchain.org/api/gasnow
 
 Current onchain list:
 
-- [chainlink](https://etherscan.io/address/0x169e633a2d1e6c10dd91238ba11c4a708dfef37c#readContract)
+- [Chainlink aggregator](https://etherscan.io/address/0x169e633a2d1e6c10dd91238ba11c4a708dfef37c#readContract)
 
 ### Binance Smart Chain
 
@@ -25,13 +24,14 @@ Current offchain list:
 
 Current offchain list:
 
-- https://blockscout.com/xdai/mainnet/api/v1/gas-price-oracle
+- https://gnosis.blockscout.com/api/v1/gas-price-oracle
 
 ### Polygon (Matic) Network
 
 Current offchain list:
 
-- https://gasstation-mainnet.matic.network/
+- https://gasstation.polygon.technology/v2
+- https://matic-gas-station.tornado.ws
 
 ### Avalanche C Network
 

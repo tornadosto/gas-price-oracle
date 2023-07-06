@@ -16,6 +16,7 @@ import {
 
 import { ChainId, NETWORKS } from '@/config'
 import { RpcFetcher, NodeJSCache } from '@/services'
+import { resolvePropertyPath } from '@/utils'
 import { GWEI, DEFAULT_TIMEOUT, GWEI_PRECISION, DEFAULT_BLOCK_DURATION } from '@/constants'
 
 import { MULTIPLIERS, DEFAULT_GAS_PRICE } from './constants'
@@ -297,17 +298,17 @@ export class LegacyGasPriceOracle implements LegacyOracle {
     const response = await axios.get(url, { timeout: this.configuration.timeout })
 
     if (response.status === 200) {
-      const gas = additionalDataProperty ? response.data[additionalDataProperty] : response.data
+      const gas = resolvePropertyPath(response.data, additionalDataProperty)
 
-      if (Number(gas[fastPropertyName]) === 0) {
+      if (Number(resolvePropertyPath(gas, fastPropertyName)) === 0) {
         throw new Error(`${name} oracle provides corrupted values`)
       }
 
       const gasPrices: GasPrice = {
-        instant: parseFloat(gas[instantPropertyName]) / denominator,
-        fast: parseFloat(gas[fastPropertyName]) / denominator,
-        standard: parseFloat(gas[standardPropertyName]) / denominator,
-        low: parseFloat(gas[lowPropertyName]) / denominator,
+        instant: parseFloat(resolvePropertyPath(gas, instantPropertyName)) / denominator,
+        fast: parseFloat(resolvePropertyPath(gas, fastPropertyName)) / denominator,
+        standard: parseFloat(resolvePropertyPath(gas, standardPropertyName)) / denominator,
+        low: parseFloat(resolvePropertyPath(gas, lowPropertyName)) / denominator,
       }
       return LegacyGasPriceOracle.normalize(gasPrices)
     } else {

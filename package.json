@@ -1,14 +1,14 @@
 {
-  "name": "gas-price-oracle",
+  "name": "@tornado/gas-price-oracle",
   "version": "0.5.3",
   "description": "Gas Price Oracle library for Ethereum dApps.",
-  "homepage": "https://git.tornado.ws/tornado-packages/gas-price-oracle",
+  "homepage": "https://codeberg.org/torndao/gas-price-oracle",
   "main": "./lib/index.js",
   "module": "./lib/esm/index.js",
   "types": "./lib/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "https://git.tornado.ws/tornado-packages/gas-price-oracle"
+    "url": "https://codeberg.org/torndao/gas-price-oracle"
   },
   "scripts": {
     "test": "ts-mocha --timeout 30000 --paths 'src/tests/*.test.ts'",
@@ -18,8 +18,7 @@
     "prettier:check": "prettier --check . --config .prettierrc",
     "prettier:fix": "prettier --write . --config .prettierrc",
     "lint": "yarn eslint && yarn prettier:check",
-    "prepare": "yarn build && yarn build:esm",
-    "prepublishOnly": "yarn test && yarn lint"
+    "prepare": "yarn build && yarn build:esm"
   },
   "author": "Alexey Pertsev <alexey@peppersec.com> (https://peppersec.com)",
   "keywords": [

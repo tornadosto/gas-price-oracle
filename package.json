@@ -2,13 +2,13 @@
   "name": "@tornado/gas-price-oracle",
   "version": "0.5.3",
   "description": "Gas Price Oracle library for Ethereum dApps.",
-  "homepage": "https://codeberg.org/torndao/gas-price-oracle",
+  "homepage": "https://github.com/tornado-dao/gas-price-oracle",
   "main": "./lib/index.js",
   "module": "./lib/esm/index.js",
   "types": "./lib/index.d.ts",
   "repository": {
     "type": "git",
-    "url": "https://codeberg.org/torndao/gas-price-oracle"
+    "url": "https://github.com/tornado-dao/gas-price-oracle.git"
   },
   "scripts": {
     "test": "ts-mocha --timeout 30000 --paths 'src/tests/*.test.ts'",

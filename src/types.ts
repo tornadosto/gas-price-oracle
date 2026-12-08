@@ -37,4 +37,5 @@ export type NetworksConfig = {
   maxGasPrice: number
   blocksCount: number
   percentile: number
+  minPriority?: number
 }

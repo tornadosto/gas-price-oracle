@@ -26,6 +26,7 @@ export const NETWORKS: Record<number, NetworksConfig> = {
     maxGasPrice: 1500,
     blocksCount: 10,
     percentile: 5,
+    minPriority: 0.3,
   },
   [ChainId.BSC]: {
     oracles: bscOracles,

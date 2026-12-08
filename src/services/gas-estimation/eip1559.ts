@@ -16,7 +16,7 @@ export class Eip1559GasPriceOracle implements EstimateOracle {
     shouldCache: false,
     chainId: ChainId.MAINNET,
     fallbackGasPrices: undefined,
-    minPriority: DEFAULT_PRIORITY_FEE,
+    minPriority: NETWORKS[ChainId.MAINNET].minPriority ?? DEFAULT_PRIORITY_FEE,
     blockTime: DEFAULT_BLOCK_DURATION,
     blocksCount: NETWORKS[ChainId.MAINNET].blocksCount,
     percentile: NETWORKS[ChainId.MAINNET].percentile,
@@ -31,9 +31,13 @@ export class Eip1559GasPriceOracle implements EstimateOracle {
     const chainId = options?.chainId || this.configuration.chainId
     this.configuration.blocksCount = NETWORKS[chainId]?.blocksCount || FEE_HISTORY_BLOCKS
     this.configuration.percentile = NETWORKS[chainId]?.percentile || FEE_HISTORY_PERCENTILE
+    this.configuration.minPriority = NETWORKS[chainId]?.minPriority ?? DEFAULT_PRIORITY_FEE
 
     if (options) {
-      this.configuration = { ...this.configuration, ...options }
+      const definedOptions = Object.fromEntries(
+        Object.entries(options).filter(([, value]) => value !== undefined),
+      ) as Partial<Config>
+      this.configuration = { ...this.configuration, ...definedOptions }
     }
 
     this.cache = new NodeJSCache({ stdTTL: this.configuration.blockTime, useClones: false })
